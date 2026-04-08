@@ -20,7 +20,6 @@ export const usePatientLoader = routeLoader$(() => {
 export default component$(() => {
   const loader = usePatientLoader();
 
-  // This triggers: Qrl($) scope is not a function, but it's capturing local identifiers: loader
   const editPatientProfileForm = useForm$({
     schema: EditPatientProfileSchema,
     initialInput: loader.value,
@@ -29,7 +28,10 @@ export default component$(() => {
   return (
     <>
       <h1>Edit Patient Profile</h1>
-      <Form of={editPatientProfileForm} onSubmit$={(output) => console.log(output)}>
+      <Form
+        of={editPatientProfileForm}
+        onSubmit$={(output) => console.log(output)}
+      >
         <Field
           of={editPatientProfileForm}
           path={["firstName"]}
