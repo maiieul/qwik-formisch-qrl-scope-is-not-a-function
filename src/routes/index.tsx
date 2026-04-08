@@ -20,10 +20,10 @@ export const usePatientLoader = routeLoader$(() => {
 export default component$(() => {
   const loader = usePatientLoader();
 
-  const editPatientProfileForm = useForm$({
+  const editPatientProfileForm = useForm$(() => ({
     schema: EditPatientProfileSchema,
     initialInput: loader.value,
-  });
+  }));
 
   return (
     <>
